@@ -66,7 +66,8 @@ def clean_html(c: str) -> str:
     c = re.sub(r"<video\b(?![^>]*\bcontrols)", "<video controls", c, flags=re.I)
     c = re.sub(r"<video\b", '<video preload="metadata" playsinline', c, flags=re.I)
     c = re.sub(r"<a\b", '<a target="_blank" rel="noopener noreferrer"', c, flags=re.I)
-    c = re.sub(r"(<p>\s*(?:<br\s*/?>|&nbsp;|\s)*</p>\s*){2,}", "<p><br></p>", c)
+    # The forum editor uses empty paragraphs as spacers; our CSS handles spacing.
+    c = re.sub(r"<p>(?:\s|&nbsp;|<br\s*/?>)*</p>", "", c, flags=re.I)
     return c.strip()
 
 

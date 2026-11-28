@@ -17,8 +17,6 @@ body {
     overflow-wrap: anywhere;
   }
   .topdon-article > * + * { @apply mt-4; }
-  .topdon-article p:empty,
-  .topdon-article p:has(> br:only-child) { @apply mt-2; }
   .topdon-article h2 { @apply mt-10 text-xl font-semibold tracking-tight text-white md:text-2xl; }
   .topdon-article h3 { @apply mt-8 text-lg font-semibold text-white; }
   .topdon-article strong { @apply font-semibold text-white; }
@@ -27,7 +25,7 @@ body {
   .topdon-article ol { @apply list-decimal space-y-1.5 pl-6 marker:text-white/40; }
   .topdon-article img,
   .topdon-article video {
-    @apply mx-auto my-6 block h-auto max-w-full rounded-2xl border border-white/10 bg-black/30;
+    @apply mx-auto my-6 block h-auto max-h-[70vh] w-auto max-w-full rounded-2xl border border-white/10 bg-black/30;
   }
   .topdon-article iframe { @apply my-6 aspect-video h-auto w-full rounded-2xl border-0; }
   .topdon-article table { @apply my-6 block w-full overflow-x-auto border-collapse text-sm; }
