@@ -1,4 +1,5 @@
 import { Instagram } from "lucide-react";
+import ContactForm from "@/components/ContactForm";
 
 export default function KontaktPageEn() {
   return (
@@ -110,35 +111,7 @@ export default function KontaktPageEn() {
       {/* Form */}
       <section className="rounded-[32px] bg-black/10 p-6 backdrop-blur-[1px] md:p-8">
         <h2 className="text-2xl font-semibold">Send an inquiry</h2>
-        <p className="mt-2 text-sm text-white/70">
-          (Static for now) Later we can easily connect this to an email service, Formspree or a backend.
-        </p>
-
-        <form className="mt-6 grid gap-4 md:grid-cols-2">
-          <input
-            className="rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Full name"
-          />
-          <input
-            className="rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Phone"
-          />
-          <input
-            className="md:col-span-2 rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Vehicle (e.g. Golf 7 2.0 TDI)"
-          />
-          <textarea
-            className="md:col-span-2 min-h-[140px] rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Message (symptoms, errors, what’s happening...)"
-          />
-
-          <button
-            type="button"
-            className="md:col-span-2 rounded-2xl bg-brand-red px-6 py-3 font-medium hover:opacity-90"
-          >
-            Send (demo)
-          </button>
-        </form>
+        <ContactForm lang="en" />
       </section>
     </div>
   );

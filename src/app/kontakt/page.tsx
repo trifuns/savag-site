@@ -1,4 +1,5 @@
 import { Instagram } from "lucide-react";
+import ContactForm from "@/components/ContactForm";
 
 export default function KontaktPage() {
   return (
@@ -107,35 +108,7 @@ export default function KontaktPage() {
       {/* Form */}
       <section className="rounded-[32px] bg-black/10 p-6 backdrop-blur-[1px] md:p-8">
         <h2 className="text-2xl font-semibold">Pošaljite upit</h2>
-        <p className="mt-2 text-sm text-white/70">
-          (Za sada statički) Kasnije ovo lako povezujemo na email servis, Formspree ili backend.
-        </p>
-
-        <form className="mt-6 grid gap-4 md:grid-cols-2">
-          <input
-            className="rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Ime i prezime"
-          />
-          <input
-            className="rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Telefon"
-          />
-          <input
-            className="md:col-span-2 rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Vozilo (npr. Golf 7 2.0 TDI)"
-          />
-          <textarea
-            className="md:col-span-2 min-h-[140px] rounded-2xl bg-black/20 px-4 py-3 text-white placeholder:text-white/40 outline-none ring-1 ring-white/10 focus:ring-white/20"
-            placeholder="Poruka (simptomi, greške, šta se dešava...)"
-          />
-
-          <button
-            type="button"
-            className="md:col-span-2 rounded-2xl bg-brand-red px-6 py-3 font-medium hover:opacity-90"
-          >
-            Pošalji (demo)
-          </button>
-        </form>
+        <ContactForm lang="sr" />
       </section>
     </div>
   );
