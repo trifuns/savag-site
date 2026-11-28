@@ -20,7 +20,7 @@ type Service = {
 
 const services: Service[] = [
   { slug: "redovni-servis", title: "Routine maintenance", desc: "Oil, filters, spark plugs, service intervals.", Icon: Wrench },
-  { slug: "dijagnostika-vag", title: "Diagnostics", desc: "Factory-level and aftermarket diagnostics and procedures.", Icon: LaptopMinimalCheck },
+  { slug: "dijagnostika-vag", title: "Diagnostics (VAG)", desc: "ODIS online: diagnostics, software updates, coding, CP and SFD.", Icon: LaptopMinimalCheck },
   { slug: "kodiranje-i-adaptacije", title: "Coding & adaptations", desc: "Module coding, adaptations, service message resets.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Braking system", desc: "Discs, pads, sensors, brake fluid.", Icon: Disc3 },
   { slug: "trap-i-ogibljenje", title: "Suspension & steering", desc: "Bushings, shocks, links, troubleshooting.", Icon: CarFront },

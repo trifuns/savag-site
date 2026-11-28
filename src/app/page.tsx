@@ -20,7 +20,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const services: { slug: string; title: string; desc: string; Icon: LucideIcon }[] = [
   { slug: "redovni-servis", title: "Redovni servis", desc: "Ulje, filteri, svećice, servisni intervali.", Icon: Wrench },
-  { slug: "dijagnostika-vag", title: "Dijagnostika (VAG)", desc: "Fabrička dijagnostika i procedure za VAG grupu.", Icon: LaptopMinimalCheck },
+  { slug: "dijagnostika-vag", title: "Dijagnostika (VAG)", desc: "ODIS online: dijagnostika, ažuriranje softvera, kodiranje, CP i SFD.", Icon: LaptopMinimalCheck },
   { slug: "kodiranje-i-adaptacije", title: "Kodiranje i adaptacije", desc: "Kodiranje modula, adaptacije, reset servisnih poruka.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Kočioni sistem", desc: "Diskovi, pločice, senzori, kočiona tečnost.", Icon: Disc3 },
   { slug: "trap-i-ogibljenje", title: "Trap i ogibljenje", desc: "Seleni, amortizeri, spone, troubleshooting.", Icon: CarFront },

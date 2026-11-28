@@ -34,7 +34,7 @@ export default function Page() {
 
       <section className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
         <img
-          src={`${base}/services/hero-coding.jpg`}
+          src={`${base}/services/hero-diagnostics.jpg`}
           alt="Kodiranje i adaptacije"
           className="h-full w-full object-cover"
         />
