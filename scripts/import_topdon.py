@@ -66,6 +66,8 @@ def clean_html(c: str) -> str:
     c = re.sub(r"<video\b(?![^>]*\bcontrols)", "<video controls", c, flags=re.I)
     c = re.sub(r"<video\b", '<video preload="metadata" playsinline', c, flags=re.I)
     c = re.sub(r"<a\b", '<a target="_blank" rel="noopener noreferrer"', c, flags=re.I)
+    # Leftover writing-tool note at the end of one post (Audi Q5 A/C, id 2914) — not part of the article.
+    c = re.sub(r"<p>\s*This version is written in a professional workshop case-study style[^<]*</p>", "", c, flags=re.I)
     # The forum editor uses empty paragraphs as spacers; our CSS handles spacing.
     c = re.sub(r"<p>(?:\s|&nbsp;|<br\s*/?>)*</p>", "", c, flags=re.I)
     return c.strip()
