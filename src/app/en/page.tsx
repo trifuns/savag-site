@@ -9,6 +9,7 @@ import {
   CarFront,
   ThermometerSnowflake,
   Thermometer,
+  Cog,
   type LucideIcon,
 } from "lucide-react";
 
@@ -24,6 +25,7 @@ const services: { slug: string; title: string; desc: string; Icon: LucideIcon }[
   { slug: "trap-i-ogibljenje", title: "Suspension & steering", desc: "Bushings, shocks, links, troubleshooting.", Icon: CarFront },
   { slug: "sistem-hladjenja", title: "Air conditioning (A/C)", desc: "Refrigerant recharge, compressor, leaks, disinfection.", Icon: ThermometerSnowflake },
   { slug: "hladjenje-motora", title: "Engine cooling", desc: "Thermostat, water pump, radiator, coolant.", Icon: Thermometer },
+  { slug: "servis-mjenjaca", title: "Gearbox service", desc: "DSG, CVT, automatic — oil, clutch & flywheel, adaptations.", Icon: Cog },
 ];
 
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {

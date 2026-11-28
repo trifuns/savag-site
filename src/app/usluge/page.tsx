@@ -7,6 +7,7 @@ import {
   CarFront,
   ThermometerSnowflake,
   Thermometer,
+  Cog,
   type LucideIcon,
 } from "lucide-react";
 
@@ -25,6 +26,7 @@ const services: Service[] = [
   { slug: "trap-i-ogibljenje", title: "Trap i ogibljenje", desc: "Seleni, amortizeri, spone, troubleshooting.", Icon: CarFront },
   { slug: "sistem-hladjenja", title: "Klima uređaj (A/C)", desc: "Punjenje gasa, kompresor, curenja, dezinfekcija.", Icon: ThermometerSnowflake },
   { slug: "hladjenje-motora", title: "Hlađenje motora", desc: "Termostat, pumpa vode, hladnjak, antifriz.", Icon: Thermometer },
+  { slug: "servis-mjenjaca", title: "Servis mjenjača", desc: "DSG, CVT, automatik — ulje, kvačilo i zamajac, adaptacije.", Icon: Cog },
 ];
 
 export default function ServicesIndex() {
