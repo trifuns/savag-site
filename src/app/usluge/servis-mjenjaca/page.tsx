@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Cog } from "lucide-react";
 import RelatedTopdonPosts from "@/components/topdon/RelatedTopdonPosts";
 
 export default function Page() {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
   return (
     <div className="mx-auto max-w-4xl space-y-10">
       <header className="space-y-4">
@@ -32,9 +33,16 @@ export default function Page() {
         </div>
       </header>
 
-      <section className="flex aspect-[21/9] items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-brand-red/25 via-black/30 to-sky-500/10">
-        <Cog aria-label="Servis mjenjača" className="h-24 w-24 text-white/80 md:h-32 md:w-32" strokeWidth={1.25} />
-      </section>
+      <figure className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
+        <img
+          src={`${base}/services/hero-gearbox.jpg`}
+          alt="DSG ručica mjenjača u Volkswagen Passatu B8"
+          className="h-full w-full object-cover"
+        />
+        <figcaption className="px-4 py-2 text-right text-[11px] text-white/40">
+          Foto: <a href="https://unsplash.com/photos/vswPt6nDr2w" target="_blank" rel="noopener noreferrer" className="hover:text-white/70">ACG Komis / Unsplash</a>
+        </figcaption>
+      </figure>
 
       <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-[2px] md:p-8">
         <h2 className="text-xl font-semibold">Šta uključuje</h2>
@@ -71,6 +79,18 @@ export default function Page() {
           </Link>
         </div>
       </section>
+
+      <figure className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
+        <img
+          src={`${base}/services/gearbox-cutaway.jpg`}
+          alt="Presjek automatskog mjenjača — zupčanici i lamele kvačila"
+          loading="lazy"
+          className="h-full w-full object-cover"
+        />
+        <figcaption className="px-4 py-2 text-right text-[11px] text-white/40">
+          Foto: <a href="https://unsplash.com/photos/kRp5woiVDaY" target="_blank" rel="noopener noreferrer" className="hover:text-white/70">Kirill Prikhodko / Unsplash</a>
+        </figcaption>
+      </figure>
 
       <RelatedTopdonPosts pattern={/\b(?:dq\d{3}|dl\d{3}|s tronic|mechatronic|tcu|multitronic|tiptronic|cvt)\b/i} lang="sr" />
     </div>
