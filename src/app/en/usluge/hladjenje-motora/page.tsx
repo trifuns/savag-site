@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Thermometer } from "lucide-react";
 
 export default function Page() {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
   return (
     <div className="mx-auto max-w-4xl space-y-10">
       <header className="space-y-4">
@@ -31,8 +32,12 @@ export default function Page() {
         </div>
       </header>
 
-      <section className="flex aspect-[21/9] items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-brand-red/25 via-black/30 to-sky-500/10">
-        <Thermometer aria-label="Engine cooling system" className="h-24 w-24 text-white/80 md:h-32 md:w-32" strokeWidth={1.25} />
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
+        <img
+          src={`${base}/services/hero-engine-cooling.jpg`}
+          alt="Engine cooling system parts: radiator, fan, water pump, thermostat, hoses and sensors"
+          className="h-full w-full object-cover"
+        />
       </section>
 
       <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-[2px] md:p-8">
