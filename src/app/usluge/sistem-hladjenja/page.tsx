@@ -45,7 +45,7 @@ export default function Page() {
         <ul className="mt-4 space-y-3 text-sm text-white/75">
           {[
             "Provjera rada klime: temperatura na ventilacijama, radni pritisci i dijagnostika grešaka",
-            "Vakumiranje, test nepropusnosti i punjenje gasa (R134a / R1234yf) po fabričkoj količini",
+            "Vakumiranje, test nepropusnosti i punjenje gasa R134a po fabričkoj količini",
             "Pronalaženje curenja UV bojom i detektorom — zamjena O-ringova, cijevi i ventila",
             "Zamjena kompresora klime i magnetne spojnice",
             "Zamjena kondenzatora, isparivača, sušača (filter-dehidratora) i ekspanzionog ventila",

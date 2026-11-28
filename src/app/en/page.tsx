@@ -8,6 +8,7 @@ import {
   Disc3,
   CarFront,
   ThermometerSnowflake,
+  Thermometer,
   type LucideIcon,
 } from "lucide-react";
 
@@ -22,6 +23,7 @@ const services: { slug: string; title: string; desc: string; Icon: LucideIcon }[
   { slug: "kocioni-sistem", title: "Braking system", desc: "Discs, pads, sensors, brake fluid.", Icon: Disc3 },
   { slug: "trap-i-ogibljenje", title: "Suspension & steering", desc: "Bushings, shocks, links, troubleshooting.", Icon: CarFront },
   { slug: "sistem-hladjenja", title: "Air conditioning (A/C)", desc: "Refrigerant recharge, compressor, leaks, disinfection.", Icon: ThermometerSnowflake },
+  { slug: "hladjenje-motora", title: "Engine cooling", desc: "Thermostat, water pump, radiator, coolant.", Icon: Thermometer },
 ];
 
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {

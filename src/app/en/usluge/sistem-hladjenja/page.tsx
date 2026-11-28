@@ -45,7 +45,7 @@ export default function Page() {
         <ul className="mt-4 space-y-3 text-sm text-white/75">
           {[
             "A/C performance check: vent temperature, operating pressures and fault code diagnostics",
-            "Evacuation, vacuum leak test and refrigerant recharge (R134a / R1234yf) to factory spec",
+            "Evacuation, vacuum leak test and R134a refrigerant recharge to factory spec",
             "Leak detection with UV dye and electronic detector — O-ring, hose and valve replacement",
             "A/C compressor and magnetic clutch replacement",
             "Condenser, evaporator, receiver-drier and expansion valve replacement",
