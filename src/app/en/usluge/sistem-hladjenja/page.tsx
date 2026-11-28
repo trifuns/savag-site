@@ -9,11 +9,11 @@ export default function Page() {
         <div className="text-xs uppercase tracking-widest text-white/60">Services</div>
 
         <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-          Cooling system – A/C
+          Air conditioning (A/C) — service and repair
         </h1>
 
         <p className="max-w-3xl text-sm leading-relaxed text-white/70">
-          Thermostat, water pump, coolant and leaks — stable operating temperature and reliable engine performance.
+          Refrigerant recharge, compressor replacement, leak repair and diagnostics — so your A/C blows cold again.
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
@@ -35,7 +35,7 @@ export default function Page() {
       <section className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
         <img
           src={`${base}/services/hero-cooling.jpg`}
-          alt="Cooling system – A/C"
+          alt="Vehicle air conditioning system diagram"
           className="h-full w-full object-cover"
         />
       </section>
@@ -44,10 +44,13 @@ export default function Page() {
         <h2 className="text-xl font-semibold">What’s included</h2>
         <ul className="mt-4 space-y-3 text-sm text-white/75">
           {[
-            "Leak detection and system pressure check",
-            "Thermostat, fan and operating temperature inspection",
-            "Water pump / thermostat replacement (as needed)",
-            "Coolant replacement or system flush with final inspection",
+            "A/C performance check: vent temperature, operating pressures and fault code diagnostics",
+            "Evacuation, vacuum leak test and refrigerant recharge (R134a / R1234yf) to factory spec",
+            "Leak detection with UV dye and electronic detector — O-ring, hose and valve replacement",
+            "A/C compressor and magnetic clutch replacement",
+            "Condenser, evaporator, receiver-drier and expansion valve replacement",
+            "Condenser fan, pressure sensor and A/C electrical checks",
+            "Cabin filter replacement and A/C disinfection (bad odours, moisture)",
           ].map((b, i) => (
             <li key={i} className="flex gap-3">
               <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-white/50" />

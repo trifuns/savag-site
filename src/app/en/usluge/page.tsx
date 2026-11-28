@@ -22,7 +22,7 @@ const services: Service[] = [
   { slug: "kodiranje-i-adaptacije", title: "Coding & adaptations", desc: "Module coding, adaptations, service message resets.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Braking system", desc: "Discs, pads, sensors, brake fluid.", Icon: Disc3 },
   { slug: "trap-i-ogibljenje", title: "Suspension & steering", desc: "Bushings, shocks, links, troubleshooting.", Icon: CarFront },
-  { slug: "sistem-hladjenja", title: "Cooling system", desc: "Thermostat, water pump, coolant, leaks.", Icon: ThermometerSnowflake },
+  { slug: "sistem-hladjenja", title: "Air conditioning (A/C)", desc: "Refrigerant recharge, compressor, leaks, disinfection.", Icon: ThermometerSnowflake },
 ];
 
 export default function ServicesIndexEn() {

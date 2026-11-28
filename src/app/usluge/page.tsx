@@ -22,7 +22,7 @@ const services: Service[] = [
   { slug: "kodiranje-i-adaptacije", title: "Kodiranje i adaptacije", desc: "Kodiranje modula, adaptacije i reset poruka.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Kočioni sistem", desc: "Diskovi, pločice, senzori, kočiona tečnost.", Icon: Disc3 },
   { slug: "trap-i-ogibljenje", title: "Trap i ogibljenje", desc: "Seleni, amortizeri, spone, troubleshooting.", Icon: CarFront },
-  { slug: "sistem-hladjenja", title: "Sistem hlađenja", desc: "Termostat, pumpa vode, antifriz, curenja.", Icon: ThermometerSnowflake },
+  { slug: "sistem-hladjenja", title: "Klima uređaj (A/C)", desc: "Punjenje gasa, kompresor, curenja, dezinfekcija.", Icon: ThermometerSnowflake },
 ];
 
 export default function ServicesIndex() {

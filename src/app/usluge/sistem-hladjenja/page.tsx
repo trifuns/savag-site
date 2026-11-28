@@ -9,11 +9,11 @@ export default function Page() {
         <div className="text-xs uppercase tracking-widest text-white/60">Usluge</div>
 
         <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
-          Sistem hlađenja - AC klima
+          Klima uređaj (A/C) — servis i popravka
         </h1>
 
         <p className="max-w-3xl text-sm leading-relaxed text-white/70">
-          Termostat, pumpa vode, antifriz i curenja — stabilna temperatura i pouzdan rad motora.
+          Dopuna i zamjena gasa, zamjena kompresora, otklanjanje curenja i dijagnostika — da klima ponovo hladi kako treba.
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
@@ -35,7 +35,7 @@ export default function Page() {
       <section className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
         <img
           src={`${base}/services/hero-cooling.jpg`}
-          alt="Sistem hlađenja"
+          alt="Šema klima sistema u vozilu"
           className="h-full w-full object-cover"
         />
       </section>
@@ -44,10 +44,13 @@ export default function Page() {
         <h2 className="text-xl font-semibold">Šta uključuje</h2>
         <ul className="mt-4 space-y-3 text-sm text-white/75">
           {[
-            "Detekcija curenja i kontrola pritiska sistema",
-            "Provjera termostata, ventilatora i temperature rada",
-            "Zamjena pumpe vode / termostata (po potrebi)",
-            "Zamjena ili ispiranje antifriza i finalna provjera",
+            "Provjera rada klime: temperatura na ventilacijama, radni pritisci i dijagnostika grešaka",
+            "Vakumiranje, test nepropusnosti i punjenje gasa (R134a / R1234yf) po fabričkoj količini",
+            "Pronalaženje curenja UV bojom i detektorom — zamjena O-ringova, cijevi i ventila",
+            "Zamjena kompresora klime i magnetne spojnice",
+            "Zamjena kondenzatora, isparivača, sušača (filter-dehidratora) i ekspanzionog ventila",
+            "Provjera ventilatora kondenzatora, senzora pritiska i elektrike klime",
+            "Zamjena kabinskog filtera i dezinfekcija klime (neprijatni mirisi, vlaga)",
           ].map((b, i) => (
             <li key={i} className="flex gap-3">
               <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-white/50" />
