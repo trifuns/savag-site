@@ -28,7 +28,7 @@ export default function Page() {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <a
-              href="https://community.topdon.com/topdonMaster"
+              href="https://community.topdon.com/"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/10 px-5 py-2.5 text-sm font-medium hover:bg-white/15"
@@ -123,7 +123,7 @@ export default function Page() {
         {/* Mobile CTA */}
         <div className="md:hidden">
           <a
-            href="https://community.topdon.com/topdonMaster"
+            href="https://community.topdon.com/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex w-full items-center justify-center rounded-2xl border border-white/15 bg-white/10 px-5 py-3 text-sm font-medium text-white hover:bg-white/15"
