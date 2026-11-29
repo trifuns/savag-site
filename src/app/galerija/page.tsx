@@ -6,7 +6,7 @@ import Link from "next/link";
 type Item = {
   src: string;
   alt: string;
-  tag: "Servis" | "Oprema" | "Prije/Poslije";
+  tag: "Servis" | "Oprema" | "Prije/Poslije" | "Iz radionice";
 };
 
 export default function GalerijaPage() {
@@ -29,6 +29,29 @@ export default function GalerijaPage() {
       { src: "/galerija/10.jpg", alt: "Prije/poslije — detalj", tag: "Prije/Poslije" },
       { src: "/galerija/11.jpg", alt: "Oprema — detalj", tag: "Oprema" },
       { src: "/galerija/12.jpg", alt: "Servis — detalj", tag: "Servis" },
+      { src: "/galerija/radionica/01.jpg", alt: "BMW volan — zamjena aktuatora vibracije", tag: "Iz radionice" },
+      { src: "/galerija/radionica/02.jpg", alt: "Ažuriranje softvera mjenjača (TCU) preko ODIS-a", tag: "Iz radionice" },
+      { src: "/galerija/radionica/03.jpg", alt: "Programiranje airbag modula — Audi", tag: "Iz radionice" },
+      { src: "/galerija/radionica/04.jpg", alt: "Isključivanje start/stop sistema — Audi", tag: "Iz radionice" },
+      { src: "/galerija/radionica/05.jpg", alt: "Novi interkuleri — Volkswagen", tag: "Iz radionice" },
+      { src: "/galerija/radionica/06.jpg", alt: "Dijagnostika na Audiju", tag: "Iz radionice" },
+      { src: "/galerija/radionica/07.jpg", alt: "Podešavanje parkirne kočnice — VW Touareg 7P", tag: "Iz radionice" },
+      { src: "/galerija/radionica/08.jpg", alt: "Programiranje VAG modula", tag: "Iz radionice" },
+      { src: "/galerija/radionica/09.jpg", alt: "Servis klime — Škoda", tag: "Iz radionice" },
+      { src: "/galerija/radionica/10.jpg", alt: "Dijagnostika — Topdon Phoenix", tag: "Iz radionice" },
+      { src: "/galerija/radionica/11.jpg", alt: "Test akumulatora", tag: "Iz radionice" },
+      { src: "/galerija/radionica/12.jpg", alt: "Preskakanje 2. cilindra — pregled klipova", tag: "Iz radionice" },
+      { src: "/galerija/radionica/13.jpg", alt: "VW Golf GTI — motorni prostor", tag: "Iz radionice" },
+      { src: "/galerija/radionica/14.jpg", alt: "Posljedice neredovne zamjene ulja", tag: "Iz radionice" },
+      { src: "/galerija/radionica/15.jpg", alt: "Konektor upravljačke jedinice motora", tag: "Iz radionice" },
+      { src: "/galerija/radionica/16.jpg", alt: "Nova mašina za servis klime", tag: "Iz radionice" },
+      { src: "/galerija/radionica/17.jpg", alt: "Originalni VW djelovi", tag: "Iz radionice" },
+      { src: "/galerija/radionica/18.jpg", alt: "Pregled turbo punjača", tag: "Iz radionice" },
+      { src: "/galerija/radionica/19.jpg", alt: "Audi Q5 u servisu", tag: "Iz radionice" },
+      { src: "/galerija/radionica/20.jpg", alt: "Mercedes E-klasa — radovi na motoru", tag: "Iz radionice" },
+      { src: "/galerija/radionica/21.jpg", alt: "Radionica — vozilo na dizalici", tag: "Iz radionice" },
+      { src: "/galerija/radionica/22.jpg", alt: "Brizgaljke i svjećice", tag: "Iz radionice" },
+      { src: "/galerija/radionica/23.jpg", alt: "VW Golf 8 u servisu", tag: "Iz radionice" },
     ],
     []
   );
@@ -68,7 +91,7 @@ export default function GalerijaPage() {
         </p>
 
         <div className="flex flex-wrap items-center gap-2 pt-2">
-          {(["Sve", "Servis", "Oprema", "Prije/Poslije"] as const).map((t) => (
+          {(["Sve", "Servis", "Oprema", "Prije/Poslije", "Iz radionice"] as const).map((t) => (
             <button
               key={t}
               onClick={() => setFilter(t)}

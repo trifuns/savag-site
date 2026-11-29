@@ -6,7 +6,7 @@ import Link from "next/link";
 type Item = {
   src: string;
   alt: string;
-  tag: "Service" | "Equipment" | "Before/After";
+  tag: "Service" | "Equipment" | "Before/After" | "Workshop";
 };
 
 export default function GalerijaPageEn() {
@@ -27,6 +27,29 @@ export default function GalerijaPageEn() {
       { src: "/galerija/10.jpg", alt: "Before/after — detail", tag: "Before/After" },
       { src: "/galerija/11.jpg", alt: "Equipment — detail", tag: "Equipment" },
       { src: "/galerija/12.jpg", alt: "Service — detail", tag: "Service" },
+      { src: "/galerija/radionica/01.jpg", alt: "BMW steering wheel — vibration actuator replacement", tag: "Workshop" },
+      { src: "/galerija/radionica/02.jpg", alt: "Gearbox (TCU) software update with ODIS", tag: "Workshop" },
+      { src: "/galerija/radionica/03.jpg", alt: "Airbag module programming — Audi", tag: "Workshop" },
+      { src: "/galerija/radionica/04.jpg", alt: "Disabling start/stop — Audi", tag: "Workshop" },
+      { src: "/galerija/radionica/05.jpg", alt: "New intercoolers — Volkswagen", tag: "Workshop" },
+      { src: "/galerija/radionica/06.jpg", alt: "Diagnostics on an Audi", tag: "Workshop" },
+      { src: "/galerija/radionica/07.jpg", alt: "Parking brake adjustment — VW Touareg 7P", tag: "Workshop" },
+      { src: "/galerija/radionica/08.jpg", alt: "VAG module programming", tag: "Workshop" },
+      { src: "/galerija/radionica/09.jpg", alt: "A/C service — Škoda", tag: "Workshop" },
+      { src: "/galerija/radionica/10.jpg", alt: "Diagnostics — Topdon Phoenix", tag: "Workshop" },
+      { src: "/galerija/radionica/11.jpg", alt: "Battery test", tag: "Workshop" },
+      { src: "/galerija/radionica/12.jpg", alt: "Cylinder 2 misfire — piston inspection", tag: "Workshop" },
+      { src: "/galerija/radionica/13.jpg", alt: "VW Golf GTI — engine bay", tag: "Workshop" },
+      { src: "/galerija/radionica/14.jpg", alt: "What skipped oil changes do", tag: "Workshop" },
+      { src: "/galerija/radionica/15.jpg", alt: "Engine control unit connector", tag: "Workshop" },
+      { src: "/galerija/radionica/16.jpg", alt: "Our new A/C service machine", tag: "Workshop" },
+      { src: "/galerija/radionica/17.jpg", alt: "Genuine VW parts", tag: "Workshop" },
+      { src: "/galerija/radionica/18.jpg", alt: "Turbocharger inspection", tag: "Workshop" },
+      { src: "/galerija/radionica/19.jpg", alt: "Audi Q5 in the workshop", tag: "Workshop" },
+      { src: "/galerija/radionica/20.jpg", alt: "Mercedes E-Class — engine work", tag: "Workshop" },
+      { src: "/galerija/radionica/21.jpg", alt: "Workshop — car on the lift", tag: "Workshop" },
+      { src: "/galerija/radionica/22.jpg", alt: "Injectors and spark plugs", tag: "Workshop" },
+      { src: "/galerija/radionica/23.jpg", alt: "VW Golf 8 in the workshop", tag: "Workshop" },
     ],
     []
   );
@@ -65,7 +88,7 @@ export default function GalerijaPageEn() {
         </p>
 
         <div className="flex flex-wrap items-center gap-2 pt-2">
-          {(["All", "Service", "Equipment", "Before/After"] as const).map((t) => (
+          {(["All", "Service", "Equipment", "Before/After", "Workshop"] as const).map((t) => (
             <button
               key={t}
               onClick={() => setFilter(t)}
