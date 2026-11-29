@@ -16,8 +16,9 @@ export default function Page() {
           </h1>
 
           <p className="max-w-xl text-sm leading-relaxed text-white/70">
-            Petar, CEO of Auto Servis Savić, publishes expert articles as part of the Topdon Master
-            program. Here you can read every published article — no forum account needed.
+            Petar Savić is a Topdon Master Technician: he writes expert articles for the Topdon Community
+            forum and beta-tests new Topdon diagnostic devices. All of his articles are here — no forum
+            account needed.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">

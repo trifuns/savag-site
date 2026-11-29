@@ -62,6 +62,31 @@ export default function Page() {
         </div>
       </section>
 
+      {/* Drugi video iz kampanje */}
+      <section className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
+        <div className="relative aspect-video w-full">
+          <iframe
+            className="absolute inset-0 h-full w-full"
+            src="https://www.youtube.com/embed/MCpjdJWNCRs"
+            title="Your Companion on Every Journey, Today and Tomorrow #MyTopdonStory"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+          />
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-white/10 p-5 md:flex-row md:items-center md:justify-between">
+          <div className="text-sm font-medium text-white/90">Second video from the #MyTopdonStory campaign</div>
+          <a
+            href="https://youtu.be/MCpjdJWNCRs"
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-white/80 hover:text-white"
+          >
+            Watch on YouTube →
+          </a>
+        </div>
+      </section>
+
       {/* Contact info */}
       <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-[2px]">
         <div className="grid gap-4 md:grid-cols-2">

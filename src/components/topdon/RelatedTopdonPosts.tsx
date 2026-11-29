@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { articleHref, formatDate, getAllPosts, type Lang } from "@/lib/topdon";
+import { articleHref, formatDate, getAllPosts, getPostBySlug, type Lang } from "@/lib/topdon";
 
 const T = {
   sr: { kicker: "Iz naše radionice", title: "Članci na ovu temu", all: "Svi članci →" },
@@ -18,7 +18,8 @@ export default function RelatedTopdonPosts({
 }) {
   const posts = getAllPosts()
     .filter((p) => pattern.test(p.title))
-    .slice(0, limit);
+    .slice(0, limit)
+    .map((p) => getPostBySlug(p.slug, lang) ?? p);
   if (posts.length === 0) return null;
   const t = T[lang];
 

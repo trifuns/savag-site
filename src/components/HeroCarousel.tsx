@@ -69,7 +69,7 @@ export default function HeroCarousel() {
         },
         {
           title: "Topdon Master",
-          subtitle: "Profesionalna oprema i procedure za preciznu dijagnostiku i testiranja.",
+          subtitle: "Petar Savić je Topdon Master Technician — piše stručne članke za Topdon Community i beta testira nove Topdon uređaje.",
           href: "/topdon-master",
           image: "/hero/topdon-master.jpg",
           cta: "Saznaj više",
@@ -99,7 +99,7 @@ export default function HeroCarousel() {
         },
         {
           title: "Topdon Master",
-          subtitle: "Professional equipment and procedures for precise diagnostics and testing.",
+          subtitle: "Petar Savić is a Topdon Master Technician — he writes expert articles for the Topdon Community and beta-tests new Topdon devices.",
           href: "/topdon-master",
           image: "/hero/topdon-master.jpg",
           cta: "Find out more",

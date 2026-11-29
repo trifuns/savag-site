@@ -16,8 +16,9 @@ export default function Page() {
           </h1>
 
           <p className="max-w-xl text-sm leading-relaxed text-white/70">
-            Petar, izvršni direktor Auto Servis Savić, objavljuje stručne tekstove u okviru Topdon Master
-            programa. Ovdje možete pročitati sve objavljene članke — bez naloga na forumu.
+            Petar Savić je Topdon Master Technician: piše stručne članke za Topdon Community forum i
+            beta testira nove Topdon dijagnostičke uređaje. Ovdje su svi njegovi članci, prevedeni na
+            crnogorski — čitanje bez naloga na forumu.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
@@ -55,7 +56,7 @@ export default function Page() {
           </div>
         </div>
 
-        <TopdonPostGrid posts={getAllPostMeta()} lang="sr" />
+        <TopdonPostGrid posts={getAllPostMeta("sr")} lang="sr" />
 
 
         {/* Mobile CTA */}

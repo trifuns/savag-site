@@ -10,7 +10,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const post = getPostBySlug((await params).slug);
+  const post = getPostBySlug((await params).slug, "sr");
   if (!post) return {};
   return {
     title: `${post.title} — Auto Servis Savić`,
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const post = getPostBySlug((await params).slug);
+  const post = getPostBySlug((await params).slug, "sr");
   if (!post) notFound();
   return <TopdonArticle post={post} lang="sr" />;
 }

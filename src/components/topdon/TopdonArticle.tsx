@@ -4,6 +4,7 @@ import {
   brandLabel,
   formatDate,
   getAdjacentPosts,
+  isTranslated,
   type Lang,
   type TopdonPost,
 } from "@/lib/topdon";
@@ -12,7 +13,7 @@ const T = {
   sr: {
     back: "Svi članci",
     by: "Petar Savić · Auto Servis Savić",
-    original: "Članak je originalno objavljen na TOPDON Community forumu u okviru programa Topdon Master.",
+    original: "Članak je originalno objavljen na engleskom jeziku na TOPDON Community forumu, u okviru programa Topdon Master.",
     openOriginal: "Pogledaj original na forumu",
     newer: "Noviji članak",
     older: "Stariji članak",
@@ -36,7 +37,7 @@ const T = {
 export default function TopdonArticle({ post, lang }: { post: TopdonPost; lang: Lang }) {
   const t = T[lang];
   const prefix = lang === "en" ? "/en" : "";
-  const { newer, older } = getAdjacentPosts(post.slug);
+  const { newer, older } = getAdjacentPosts(post.slug, lang);
 
   return (
     <article className="mx-auto max-w-3xl space-y-8">
@@ -57,7 +58,7 @@ export default function TopdonArticle({ post, lang }: { post: TopdonPost; lang: 
 
       {/* Content is the author's own forum post, sanitized at import time (scripts/import_topdon.py). */}
       <div
-        lang="en"
+        lang={isTranslated(post.slug, lang) ? (lang === "sr" ? "sr-Latn-ME" : "en") : "en"}
         className="topdon-article rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-8"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
