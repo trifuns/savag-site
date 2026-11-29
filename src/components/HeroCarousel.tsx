@@ -3,7 +3,7 @@
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -132,6 +132,33 @@ export default function HeroCarousel() {
     return () => mq.removeEventListener("change", on);
   }, []);
 
+  // React renders `muted` only as a DOM property, not an HTML attribute. When the video is
+  // already cached (second visit), the browser tries to autoplay from the static HTML before
+  // hydration, sees an unmuted video and blocks it for good. Force muted + play() ourselves,
+  // and again whenever the page is shown (back/forward cache, tab switch).
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const start = () => {
+      v.muted = true;
+      v.defaultMuted = true;
+      if (v.paused) v.play().catch(() => {});
+    };
+    start();
+    v.addEventListener("canplay", start);
+    const onVisible = () => {
+      if (document.visibilityState === "visible") start();
+    };
+    window.addEventListener("pageshow", start);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      v.removeEventListener("canplay", start);
+      window.removeEventListener("pageshow", start);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [reduceMotion]);
+
   const [selected, setSelected] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -181,6 +208,7 @@ export default function HeroCarousel() {
           <img src={`${base}/video/hero-poster.jpg`} alt="" className="h-full w-full object-cover" />
         ) : (
           <video
+            ref={videoRef}
             className="h-full w-full object-cover"
             src={`${base}/video/hero.mp4`}
             poster={`${base}/video/hero-poster.jpg`}
