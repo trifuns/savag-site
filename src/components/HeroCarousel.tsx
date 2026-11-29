@@ -204,12 +204,24 @@ export default function HeroCarousel() {
       {/* Background video: faceless workshop shots, muted loop. Poster is shown while loading
           and, for visitors who prefer reduced motion, instead of the video. */}
       <div className="absolute inset-0 h-[520px] overflow-hidden bg-black md:h-[640px]" aria-hidden="true">
+        {/* Phones: the frame is tall and narrow, so object-cover would cut off the sides of the
+            wide video. Show the whole video full-width at the top over a blurred fill instead;
+            the slide text sits in the lower part. From md up the video covers the frame. */}
+        <img
+          src={`${base}/video/hero-poster.jpg`}
+          alt=""
+          className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl md:hidden"
+        />
         {reduceMotion ? (
-          <img src={`${base}/video/hero-poster.jpg`} alt="" className="h-full w-full object-cover" />
+          <img
+            src={`${base}/video/hero-poster.jpg`}
+            alt=""
+            className="absolute inset-x-0 top-0 h-auto w-full md:inset-0 md:h-full md:object-cover"
+          />
         ) : (
           <video
             ref={videoRef}
-            className="h-full w-full object-cover"
+            className="absolute inset-x-0 top-0 h-auto w-full md:inset-0 md:h-full md:object-cover"
             src={`${base}/video/hero.mp4`}
             poster={`${base}/video/hero-poster.jpg`}
             autoPlay
@@ -235,7 +247,7 @@ export default function HeroCarousel() {
               {/* Spacer: the shared background video sits behind all slides */}
               <div className="h-[520px] w-full md:h-[640px]" />
 
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" />
+              <div className="absolute inset-0 hidden bg-gradient-to-r from-black/80 via-black/35 to-transparent md:block" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
 
               <div className="absolute inset-0 flex items-end">
