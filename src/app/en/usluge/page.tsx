@@ -8,6 +8,9 @@ import {
   ThermometerSnowflake,
   Thermometer,
   Cog,
+  Wind,
+  Fuel,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,7 +22,7 @@ type Service = {
 };
 
 const services: Service[] = [
-  { slug: "redovni-servis", title: "Routine maintenance", desc: "Oil, filters, spark plugs, service intervals.", Icon: Wrench },
+  { slug: "redovni-servis", title: "Routine maintenance", desc: "Minor (oil and filters) and major (timing and auxiliary belt) services.", Icon: Wrench },
   { slug: "dijagnostika-vag", title: "Diagnostics (VAG)", desc: "ODIS online: diagnostics, software updates, coding, CP and SFD.", Icon: LaptopMinimalCheck },
   { slug: "kodiranje-i-adaptacije", title: "Coding & adaptations", desc: "Module coding, adaptations, service message resets.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Braking system", desc: "Discs, pads, sensors, brake fluid.", Icon: Disc3 },
@@ -27,6 +30,9 @@ const services: Service[] = [
   { slug: "sistem-hladjenja", title: "Air conditioning (A/C)", desc: "Refrigerant recharge, compressor, leaks, disinfection.", Icon: ThermometerSnowflake },
   { slug: "hladjenje-motora", title: "Engine cooling", desc: "Thermostat, water pump, radiator, coolant.", Icon: Thermometer },
   { slug: "servis-mjenjaca", title: "Gearbox service", desc: "DSG, CVT, automatic — oil, clutch & flywheel, adaptations.", Icon: Cog },
+  { slug: "auto-elektrika", title: "Auto electrics", desc: "CAN communication, airbag, wiring, battery and charging.", Icon: Zap },
+  { slug: "ubrizgavanje-goriva", title: "Fuel injection", desc: "Injectors, high-pressure pump, back-leak test, coding.", Icon: Fuel },
+  { slug: "dpf-egr-adblue", title: "DPF, EGR & AdBlue", desc: "Particulate filter, EGR valve, AdBlue/SCR and NOx sensors.", Icon: Wind },
 ];
 
 export default function ServicesIndexEn() {

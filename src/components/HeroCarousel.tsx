@@ -56,7 +56,7 @@ export default function HeroCarousel() {
         {
           title: "Fabrička dijagnostika",
           subtitle: "VW • Audi • SEAT • Škoda — premium standard servisa u Podgorici.",
-          href: "/fabricka-dijagnostika",
+          href: "/usluge/dijagnostika-vag",
           image: "/hero/servis-dijagnostika.jpg",
           cta: "Pogledaj više",
         },
@@ -86,7 +86,7 @@ export default function HeroCarousel() {
         {
           title: "Factory Diagnostics",
           subtitle: "VW • Audi • SEAT • Škoda — premium service standard in Podgorica.",
-          href: "/fabricka-dijagnostika",
+          href: "/usluge/dijagnostika-vag",
           image: "/hero/servis-dijagnostika.jpg",
           cta: "Learn more",
         },

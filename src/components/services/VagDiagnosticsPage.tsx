@@ -3,6 +3,17 @@ import type { Lang } from "@/lib/topdon";
 
 type Capability = { title: string; text: string; examples?: string };
 
+const GRP: Record<Lang, { alt: string; caption: string }> = {
+  sr: {
+    alt: "GRP nalog SAVAG Company DOO — Volkswagen PC, Volkswagen CV i Audi",
+    caption: "Naš GRP nalog — na slici Volkswagen putnička i privredna vozila i Audi; pristup imamo i za Škoda, SEAT i Cupra vozila.",
+  },
+  en: {
+    alt: "GRP account of SAVAG Company DOO — Volkswagen PC, Volkswagen CV and Audi",
+    caption: "Our GRP account — pictured: Volkswagen passenger and commercial vehicles and Audi; we also have access for Škoda, SEAT and Cupra.",
+  },
+};
+
 const T: Record<
   Lang,
   {
@@ -21,17 +32,16 @@ const T: Record<
     note: string;
     call: string;
     ask: string;
-    moreLink: string;
   }
 > = {
   sr: {
     kicker: "Usluge",
-    title: "Fabrička dijagnostika VAG — ODIS sa online pristupom",
+    title: "Fabrička dijagnostika VW Group — ODIS, GRP i ELSA",
     lead:
-      "Radimo sa originalnim Volkswagen Group alatom ODIS i sopstvenim GRP nalogom. To znači iste online funkcije koje koriste ovlašćeni VW, Audi, Škoda i SEAT servisi — ne samo čitanje grešaka.",
+      "Auto Servis Savić je prva nezavisna servisna radionica u Crnoj Gori sa zvaničnom licencom za korišćenje Volkswagen Group servisnih alata. Imamo sopstveni GRP (Group Retail Portal) nalog za Volkswagen, Volkswagen privredna vozila i Audi, kao i za Škoda, SEAT i Cupra vozila — i iste online funkcije koje koriste ovlašćeni servisi, ne samo čitanje grešaka.",
     all: "Sve usluge",
     book: "Zakaži termin",
-    imgAlt: "Fabrička dijagnostika VAG vozila",
+    imgAlt: "ODIS i prijava na Volkswagen Group Retail Portal (GRP) u radionici",
     capsTitle: "Šta sve možemo uraditi",
     caps: [
       {
@@ -97,16 +107,15 @@ const T: Record<
     note: "Napomena: dostupnost pojedinih funkcija zavisi od modela, godišta i opreme vozila.",
     call: "Pozovi +382 69 976 007",
     ask: "Pošalji upit",
-    moreLink: "Više o našoj VW Group licenci →",
   },
   en: {
     kicker: "Services",
-    title: "VAG factory diagnostics — ODIS with online access",
+    title: "VW Group factory diagnostics — ODIS, GRP and ELSA",
     lead:
-      "We work with the original Volkswagen Group tool ODIS and our own GRP account. That means the same online functions used by authorised VW, Audi, Škoda and SEAT dealers — not just reading fault codes.",
+      "Auto Servis Savić is the first independent workshop in Montenegro with an official licence to use Volkswagen Group service tools. We have our own GRP (Group Retail Portal) account for Volkswagen, Volkswagen Commercial Vehicles and Audi, as well as Škoda, SEAT and Cupra — and the same online functions used by authorised dealers, not just reading fault codes.",
     all: "All services",
     book: "Book an appointment",
-    imgAlt: "Factory diagnostics on a VAG vehicle",
+    imgAlt: "ODIS and the Volkswagen Group Retail Portal (GRP) login in our workshop",
     capsTitle: "What we can do",
     caps: [
       {
@@ -172,12 +181,12 @@ const T: Record<
     note: "Note: availability of individual functions depends on the vehicle's model, year and equipment.",
     call: "Call +382 69 976 007",
     ask: "Send an enquiry",
-    moreLink: "More about our VW Group licence →",
   },
 };
 
 export default function VagDiagnosticsPage({ lang }: { lang: Lang }) {
   const t = T[lang];
+  const grp = GRP[lang];
   const prefix = lang === "en" ? "/en" : "";
   const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -204,7 +213,11 @@ export default function VagDiagnosticsPage({ lang }: { lang: Lang }) {
       </header>
 
       <section className="overflow-hidden rounded-3xl border border-white/10 bg-black/20">
-        <img src={`${base}/services/hero-coding.jpg`} alt={t.imgAlt} className="h-full w-full object-cover" />
+        <img
+          src={`${base}/hero/servis-dijagnostika.jpg`}
+          alt={t.imgAlt}
+          className="h-full w-full object-cover"
+        />
       </section>
 
       <section className="space-y-5">
@@ -227,12 +240,10 @@ export default function VagDiagnosticsPage({ lang }: { lang: Lang }) {
             <p key={p}>{p}</p>
           ))}
         </div>
-        <Link
-          href={`${prefix}/fabricka-dijagnostika`}
-          className="mt-4 inline-flex text-sm text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white"
-        >
-          {t.moreLink}
-        </Link>
+        <figure className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black/20 md:max-w-sm">
+          <img src={`${base}/novosti/fabricka-dijagnostika.jpg`} alt={grp.alt} loading="lazy" className="w-full" />
+          <figcaption className="px-4 py-3 text-xs text-white/55">{grp.caption}</figcaption>
+        </figure>
       </section>
 
       <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-[2px] md:p-8">
@@ -264,6 +275,7 @@ export default function VagDiagnosticsPage({ lang }: { lang: Lang }) {
         </div>
         <p className="mt-6 text-xs text-white/55">{t.note}</p>
       </section>
+
     </div>
   );
 }

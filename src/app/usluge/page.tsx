@@ -8,6 +8,9 @@ import {
   ThermometerSnowflake,
   Thermometer,
   Cog,
+  Wind,
+  Fuel,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,7 +22,7 @@ type Service = {
 };
 
 const services: Service[] = [
-  { slug: "redovni-servis", title: "Redovni servis", desc: "Ulje, filteri, svećice, servisni intervali.", Icon: Wrench },
+  { slug: "redovni-servis", title: "Redovni servis", desc: "Mali servis (ulje i filteri) i veliki (zupčasti i PK kaiš).", Icon: Wrench },
   { slug: "dijagnostika-vag", title: "Dijagnostika (VAG)", desc: "ODIS online: dijagnostika, ažuriranje softvera, kodiranje, CP i SFD.", Icon: LaptopMinimalCheck },
   { slug: "kodiranje-i-adaptacije", title: "Kodiranje i adaptacije", desc: "Kodiranje modula, adaptacije i reset poruka.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Kočioni sistem", desc: "Diskovi, pločice, senzori, kočiona tečnost.", Icon: Disc3 },
@@ -27,6 +30,9 @@ const services: Service[] = [
   { slug: "sistem-hladjenja", title: "Klima uređaj (A/C)", desc: "Punjenje gasa, kompresor, curenja, dezinfekcija.", Icon: ThermometerSnowflake },
   { slug: "hladjenje-motora", title: "Hlađenje motora", desc: "Termostat, pumpa vode, hladnjak, antifriz.", Icon: Thermometer },
   { slug: "servis-mjenjaca", title: "Servis mjenjača", desc: "DSG, CVT, automatik — ulje, kvačilo i zamajac, adaptacije.", Icon: Cog },
+  { slug: "auto-elektrika", title: "Auto elektrika", desc: "CAN komunikacija, airbag, kablovi, akumulator i punjenje.", Icon: Zap },
+  { slug: "ubrizgavanje-goriva", title: "Ubrizgavanje goriva", desc: "Brizgaljke, pumpa visokog pritiska, test povrata, kodiranje.", Icon: Fuel },
+  { slug: "dpf-egr-adblue", title: "DPF, EGR i AdBlue", desc: "Filter čestica, EGR ventil, AdBlue/SCR i NOx senzori.", Icon: Wind },
 ];
 
 export default function ServicesIndex() {

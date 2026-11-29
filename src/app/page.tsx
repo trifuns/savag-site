@@ -11,6 +11,9 @@ import {
   ThermometerSnowflake,
   Thermometer,
   Cog,
+  Wind,
+  Fuel,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,7 +22,7 @@ const phoneHref = "tel:+38269976007";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const services: { slug: string; title: string; desc: string; Icon: LucideIcon }[] = [
-  { slug: "redovni-servis", title: "Redovni servis", desc: "Ulje, filteri, svećice, servisni intervali.", Icon: Wrench },
+  { slug: "redovni-servis", title: "Redovni servis", desc: "Mali servis (ulje i filteri) i veliki (zupčasti i PK kaiš).", Icon: Wrench },
   { slug: "dijagnostika-vag", title: "Dijagnostika (VAG)", desc: "ODIS online: dijagnostika, ažuriranje softvera, kodiranje, CP i SFD.", Icon: LaptopMinimalCheck },
   { slug: "kodiranje-i-adaptacije", title: "Kodiranje i adaptacije", desc: "Kodiranje modula, adaptacije, reset servisnih poruka.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Kočioni sistem", desc: "Diskovi, pločice, senzori, kočiona tečnost.", Icon: Disc3 },
@@ -27,6 +30,9 @@ const services: { slug: string; title: string; desc: string; Icon: LucideIcon }[
   { slug: "sistem-hladjenja", title: "Klima uređaj (A/C)", desc: "Punjenje gasa, kompresor, curenja, dezinfekcija.", Icon: ThermometerSnowflake },
   { slug: "hladjenje-motora", title: "Hlađenje motora", desc: "Termostat, pumpa vode, hladnjak, antifriz.", Icon: Thermometer },
   { slug: "servis-mjenjaca", title: "Servis mjenjača", desc: "DSG, CVT, automatik — ulje, kvačilo i zamajac, adaptacije.", Icon: Cog },
+  { slug: "auto-elektrika", title: "Auto elektrika", desc: "CAN komunikacija, airbag, kablovi, akumulator i punjenje.", Icon: Zap },
+  { slug: "ubrizgavanje-goriva", title: "Ubrizgavanje goriva", desc: "Brizgaljke, pumpa visokog pritiska, test povrata, kodiranje.", Icon: Fuel },
+  { slug: "dpf-egr-adblue", title: "DPF, EGR i AdBlue", desc: "Filter čestica, EGR ventil, AdBlue/SCR i NOx senzori.", Icon: Wind },
 ];
 
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
@@ -89,29 +95,36 @@ export default function Home() {
       </section>
 	  
       {/* ZAŠTO MI */}
-      <section className="rounded-3xl border border-white/10 bg-white/5 p-8">
+      <section className="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
         <SectionTitle kicker="Zašto mi" title="Standard premium servisa" />
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
-            <div className="font-medium">Fabrička dijagnostika</div>
-            <p className="mt-2 text-sm text-white/70">
-              Ovlašćen pristup kodiranju, softverskim ažuriranjima i zvaničnim procedurama.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
-            <div className="font-medium">Kvalitetni Djelovi</div>
-            <p className="mt-2 text-sm text-white/70">
-              Originalni ili kvalitetni aftermarket djelovi, uz garanciju do 25 mjeseci.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
-            <div className="font-medium">Transparentna preporuka</div>
-            <p className="mt-2 text-sm text-white/70">
-              Jasna dijagnostika i preporuke — bez nagađanja i nepotrebnih troškova.
-            </p>
-          </div>
+        <p className="-mt-3 mb-6 max-w-3xl text-sm leading-relaxed text-white/70">
+          Porodična radionica sa više od 30 godina iskustva, specijalizovana za vozila VW grupe — sa fabričkom dijagnostikom i saradnjom sa Topdonom, svjetskim brendom profesionalne dijagnostičke opreme.
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            { title: "Fabrička dijagnostika VW Group", text: "Prva nezavisna radionica u Crnoj Gori sa zvaničnom VW Group licencom: ODIS sa GRP nalogom, online kodiranje i ažuriranje softvera — kao u ovlašćenom servisu.", badge: "Licenca", href: "/usluge/dijagnostika-vag" },
+            { title: "Topdon Master Technician", text: "Sarađujemo sa Topdonom, svjetskim proizvođačem dijagnostičke opreme: pišemo stručne članke na Topdon Community forumu i beta testiramo njihove nove uređaje.", badge: "Saradnja", href: "/topdon-master" },
+            { title: "Kvalitetni djelovi", text: "Originalni ili kvalitetni aftermarket djelovi, uz garanciju do 25 mjeseci.", badge: "Garancija" },
+            { title: "Uzrok, ne nagađanje", text: "Prvo mjerimo i pronalazimo uzrok, pa dajemo jasnu preporuku i procjenu troškova — bez nepotrebnih zamjena djelova.", badge: "Transparentno" },
+          ].map((c) => {
+            const inner = (
+              <>
+                <div className="text-[11px] font-medium uppercase tracking-widest text-brand-red">{c.badge}</div>
+                <div className="mt-2 font-medium text-white">{c.title}</div>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{c.text}</p>
+              </>
+            );
+            const cls = "rounded-2xl border border-white/10 bg-black/20 p-5";
+            return "href" in c && c.href ? (
+              <Link key={c.title} href={c.href} className={`${cls} block transition hover:border-white/20 hover:bg-black/30`}>
+                {inner}
+              </Link>
+            ) : (
+              <div key={c.title} className={cls}>
+                {inner}
+              </div>
+            );
+          })}
         </div>
       </section>
 	  

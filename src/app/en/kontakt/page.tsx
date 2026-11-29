@@ -73,7 +73,7 @@ export default function KontaktPageEn() {
             <div className="rounded-2xl bg-black/15 p-5">
               <div className="text-sm text-white/60">Warranty</div>
               <div className="mt-1 text-white">
-                From 1 month up to 2 years (depending on the part and service).
+                Up to 25 months (depending on the part and service).
               </div>
             </div>
           </div>

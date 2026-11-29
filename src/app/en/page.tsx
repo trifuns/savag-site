@@ -10,6 +10,9 @@ import {
   ThermometerSnowflake,
   Thermometer,
   Cog,
+  Wind,
+  Fuel,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,7 +21,7 @@ const phoneHref = "tel:+38269976007";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 const services: { slug: string; title: string; desc: string; Icon: LucideIcon }[] = [
-  { slug: "redovni-servis", title: "Routine maintenance", desc: "Oil, filters, spark plugs, service intervals.", Icon: Wrench },
+  { slug: "redovni-servis", title: "Routine maintenance", desc: "Minor (oil and filters) and major (timing and auxiliary belt) services.", Icon: Wrench },
   { slug: "dijagnostika-vag", title: "Diagnostics (VAG)", desc: "ODIS online: diagnostics, software updates, coding, CP and SFD.", Icon: LaptopMinimalCheck },
   { slug: "kodiranje-i-adaptacije", title: "Coding & adaptations", desc: "Module coding, adaptations, service resets.", Icon: SlidersHorizontal },
   { slug: "kocioni-sistem", title: "Braking system", desc: "Discs, pads, sensors, brake fluid.", Icon: Disc3 },
@@ -26,6 +29,9 @@ const services: { slug: string; title: string; desc: string; Icon: LucideIcon }[
   { slug: "sistem-hladjenja", title: "Air conditioning (A/C)", desc: "Refrigerant recharge, compressor, leaks, disinfection.", Icon: ThermometerSnowflake },
   { slug: "hladjenje-motora", title: "Engine cooling", desc: "Thermostat, water pump, radiator, coolant.", Icon: Thermometer },
   { slug: "servis-mjenjaca", title: "Gearbox service", desc: "DSG, CVT, automatic — oil, clutch & flywheel, adaptations.", Icon: Cog },
+  { slug: "auto-elektrika", title: "Auto electrics", desc: "CAN communication, airbag, wiring, battery and charging.", Icon: Zap },
+  { slug: "ubrizgavanje-goriva", title: "Fuel injection", desc: "Injectors, high-pressure pump, back-leak test, coding.", Icon: Fuel },
+  { slug: "dpf-egr-adblue", title: "DPF, EGR & AdBlue", desc: "Particulate filter, EGR valve, AdBlue/SCR and NOx sensors.", Icon: Wind },
 ];
 
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
@@ -84,29 +90,36 @@ export default function HomeEn() {
       </section>
 
       {/* WHY US */}
-      <section className="rounded-3xl border border-white/10 bg-white/5 p-8">
+      <section className="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
         <SectionTitle kicker="Why us" title="A premium service standard" />
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
-            <div className="font-medium">Factory-level diagnostics</div>
-            <p className="mt-2 text-sm text-white/70">
-              Authorized access to coding, software updates and official procedures.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
-            <div className="font-medium">Quality parts</div>
-            <p className="mt-2 text-sm text-white/70">
-              OEM or high-quality aftermarket parts, with warranty up to 25 months.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
-            <div className="font-medium">Transparent recommendations</div>
-            <p className="mt-2 text-sm text-white/70">
-              Clear diagnostics and advice — no guessing and no unnecessary costs.
-            </p>
-          </div>
+        <p className="-mt-3 mb-6 max-w-3xl text-sm leading-relaxed text-white/70">
+          A family workshop with more than 30 years of experience, specialising in VW Group cars — with factory diagnostics and a partnership with Topdon, a global brand of professional diagnostic equipment.
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            { title: "VW Group factory diagnostics", text: "The first independent workshop in Montenegro with an official VW Group licence: ODIS with a GRP account, online coding and software updates — just like a dealer.", badge: "Licence", href: "/en/usluge/dijagnostika-vag" },
+            { title: "Topdon Master Technician", text: "We work with Topdon, a global maker of diagnostic equipment: we write technical articles on the Topdon Community forum and beta-test their new tools.", badge: "Partnership", href: "/en/topdon-master" },
+            { title: "Quality parts", text: "OEM or high-quality aftermarket parts, with a warranty of up to 25 months.", badge: "Warranty" },
+            { title: "The cause, not guesswork", text: "We measure and find the cause first, then give a clear recommendation and cost estimate — no unnecessary part swaps.", badge: "Transparent" },
+          ].map((c) => {
+            const inner = (
+              <>
+                <div className="text-[11px] font-medium uppercase tracking-widest text-brand-red">{c.badge}</div>
+                <div className="mt-2 font-medium text-white">{c.title}</div>
+                <p className="mt-2 text-sm leading-relaxed text-white/70">{c.text}</p>
+              </>
+            );
+            const cls = "rounded-2xl border border-white/10 bg-black/20 p-5";
+            return "href" in c && c.href ? (
+              <Link key={c.title} href={c.href} className={`${cls} block transition hover:border-white/20 hover:bg-black/30`}>
+                {inner}
+              </Link>
+            ) : (
+              <div key={c.title} className={cls}>
+                {inner}
+              </div>
+            );
+          })}
         </div>
       </section>
 

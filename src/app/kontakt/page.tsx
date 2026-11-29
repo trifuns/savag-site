@@ -70,7 +70,7 @@ export default function KontaktPage() {
             <div className="rounded-2xl bg-black/15 p-5">
               <div className="text-sm text-white/60">Garancija</div>
               <div className="mt-1 text-white">
-                Od 1 mjesec do 2 godine (u zavisnosti od dijela i usluge).
+                Do 25 mjeseci (u zavisnosti od dijela i usluge).
               </div>
             </div>
           </div>

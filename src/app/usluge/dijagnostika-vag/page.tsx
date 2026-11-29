@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import VagDiagnosticsPage from "@/components/services/VagDiagnosticsPage";
 
 export const metadata: Metadata = {
-  title: "Fabrička dijagnostika VAG (ODIS, online) — Auto Servis Savić",
+  title: "Fabrička dijagnostika VW Group (ODIS, GRP, ELSA) — Auto Servis Savić",
   description:
-    "ODIS sa GRP nalogom u Podgorici: vođena dijagnostika, online ažuriranje softvera, Component Protection, SFD, kodiranje modula i ključevi za VW, Audi, Seat i Škoda.",
+    "Prva nezavisna radionica u Crnoj Gori sa zvaničnom VW Group licencom: ODIS sa GRP nalogom za VW, Audi, Škoda, SEAT i Cupra — online ažuriranje softvera, Component Protection, SFD, kodiranje i ključevi.",
 };
 
 export default function Page() {
