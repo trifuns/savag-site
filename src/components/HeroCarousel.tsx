@@ -123,6 +123,15 @@ export default function HeroCarousel() {
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "start", loop: true }, [autoplay]);
 
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduceMotion(mq.matches);
+    const on = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
   const [selected, setSelected] = useState(0);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
@@ -165,7 +174,27 @@ export default function HeroCarousel() {
 
   return (
     <section className="relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div ref={emblaRef} className="overflow-hidden bg-black/20">
+      {/* Background video: faceless workshop shots, muted loop. Poster is shown while loading
+          and, for visitors who prefer reduced motion, instead of the video. */}
+      <div className="absolute inset-0 h-[520px] overflow-hidden bg-black md:h-[640px]" aria-hidden="true">
+        {reduceMotion ? (
+          <img src={`${base}/video/hero-poster.jpg`} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <video
+            className="h-full w-full object-cover"
+            src={`${base}/video/hero.mp4`}
+            poster={`${base}/video/hero-poster.jpg`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        )}
+        <div className="absolute inset-0 bg-black/30" />
+      </div>
+
+      <div ref={emblaRef} className="relative overflow-hidden">
         <div className="flex">
           {slides.map((s, i) => (
             <Link
@@ -175,12 +204,8 @@ export default function HeroCarousel() {
               aria-label={s.title}
               onClick={() => autoplay.reset()}
             >
-              <img
-                src={`${base}${s.image}`}
-                alt=""
-                className="h-[520px] w-full object-cover md:h-[640px]"
-                loading={i === 0 ? "eager" : "lazy"}
-              />
+              {/* Spacer: the shared background video sits behind all slides */}
+              <div className="h-[520px] w-full md:h-[640px]" />
 
               <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
