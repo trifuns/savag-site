@@ -205,19 +205,25 @@ export default function HeroCarousel() {
           and, for visitors who prefer reduced motion, instead of the video. */}
       <div className="absolute inset-0 h-[520px] overflow-hidden bg-black md:h-[640px]" aria-hidden="true">
         {reduceMotion ? (
-          <img src={`${base}/video/hero-poster.jpg`} alt="" className="h-full w-full object-cover" />
+          <picture>
+            <source media="(max-width: 767px)" srcSet={`${base}/video/hero-poster-mobile.jpg`} />
+            <img src={`${base}/video/hero-poster.jpg`} alt="" className="h-full w-full object-cover" />
+          </picture>
         ) : (
           <video
             ref={videoRef}
             className="h-full w-full object-cover"
-            src={`${base}/video/hero.mp4`}
             poster={`${base}/video/hero-poster.jpg`}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
-          />
+          >
+            {/* Phones get a narrow re-framed cut so the subject stays in frame. */}
+            <source media="(max-width: 767px)" src={`${base}/video/hero-mobile.mp4`} type="video/mp4" />
+            <source src={`${base}/video/hero.mp4`} type="video/mp4" />
+          </video>
         )}
         <div className="absolute inset-0 bg-black/30" />
       </div>
