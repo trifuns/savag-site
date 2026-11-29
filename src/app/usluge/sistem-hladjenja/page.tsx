@@ -74,6 +74,16 @@ export default function Page() {
           </Link>
         </div>
       </section>
+
+      <figure className="mx-auto max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-black/20">
+        <img
+          src={`${base}/galerija/radionica/16.jpg`}
+          alt="Naša mašina za servis klime u radionici"
+          loading="lazy"
+          className="w-full object-cover"
+        />
+        <figcaption className="px-5 py-4 text-sm text-white/70">Naša mašina za servis klime — vakumiranje, test nepropusnosti i punjenje gasa po fabričkoj količini.</figcaption>
+      </figure>
     </div>
   );
 }
